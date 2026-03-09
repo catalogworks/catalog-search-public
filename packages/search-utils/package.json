@@ -1,0 +1,53 @@
+{
+  "name": "@catalogworks/search-utils",
+  "author": "@catalogworks",
+  "license": "MIT",
+  "module": "index.ts",
+  "type": "module",
+  "version": "1.0.11",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./hits": {
+      "types": "./dist/types.d.ts",
+      "default": "./dist/src/hits/types.js"
+    },
+    "./types/hits": {
+      "types": "./dist/types.d.ts",
+      "default": "./dist/src/hits.js"
+    },
+    "./filter": {
+      "types": "./dist/filter.d.ts",
+      "default": "./dist/src/filter/filter.js"
+    }
+  },
+  "scripts": {
+    "build": "bun run build:bun",
+    "build:bun": "bun run ./build.ts",
+    "build:types": "tsc --module esnext --declarationDir ./dist/types --emitDeclarationOnly --declaration --declarationMap",
+    "test": "bun test",
+    "prepublishOnly": "bun run build"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "dts-bundle-generator": "^9.5.1",
+    "@catalogworks/search-sync-service": "workspace:*"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "tag": "latest",
+    "access": "restricted"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/catalogworks/catalog-search.git"
+  }
+}

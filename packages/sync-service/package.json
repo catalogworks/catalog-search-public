@@ -1,0 +1,29 @@
+{
+  "name": "@catalogworks/search-sync-service",
+  "module": "index.ts",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "check": "biome check -- apply ./",
+    "dev": "doppler run -- bun src/index.ts",
+    "dev:docker:local": "doppler run -- docker compose -f ./local.docker-compose.yaml up --build"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/pg": "^8.11.11"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@sentry/bun": "^9.9.0",
+    "@types/figlet": "^1.7.0",
+    "figlet": "^1.8.0",
+    "meilisearch": "^0.49.0",
+    "pg": "^8.14.1",
+    "pg-listen": "^1.7.0",
+    "pino": "^9.6.0",
+    "pino-pretty": "^13.0.0"
+  }
+}

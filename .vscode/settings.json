@@ -1,0 +1,29 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "biomejs.biome",
+  "[typescript]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "editor.codeActionsOnSave": {
+    "quickfix.biome": "explicit",
+    "source.organizeImports.biome": "explicit"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "workbench.editor.customLabels.enabled": true,
+  "workbench.editor.customLabels.patterns": {
+    "**/routes/**/*[]/+page*": "${dirname(1)}/${dirname(0)}",
+    "**/routes/**/*[]/+page.server*": "${dirname(1)}/${dirname(0)} server",
+    "**/routes/**/*[]/+*": "${dirname(1)}/${dirname(0)} ${filename}",
+    "**/routes/**/+page*": "${dirname(0)}",
+    "**/routes/**/+page.server*": "${dirname(0)} server",
+    "**/routes/**/+*": "${dirname(0)} ${filename}"
+  }
+}

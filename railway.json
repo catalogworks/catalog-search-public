@@ -1,0 +1,7 @@
+{
+    "$schema": "https://railway.com/railway.schema.json",
+    "build": {
+        "builder": "DOCKERFILE",
+        "dockerfilePath": "packages/sync-service/railway.Dockerfile"
+    }
+}

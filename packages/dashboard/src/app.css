@@ -1,0 +1,231 @@
+@import 'tailwindcss';
+@import "tw-animate-css";
+@source '../node_modules/layerchart/dist';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+
+
+
+:root {
+  --background: oklch(100% 0 0);
+  --foreground: oklch(0% 0 0);
+  --muted: oklch(96% 0 0);
+  --muted-foreground: oklch(53% 0 0);
+  --popover: oklch(100% 0 0);
+  --popover-foreground: oklch(0% 0 0);
+  --card: oklch(100% 0 0 / 0.8);
+  --card-foreground: oklch(0% 0 0);
+  --border: oklch(85% 0 0);
+  --input: oklch(85% 0 0);
+  --primary: oklch(69% 0.18 50);
+  --primary-foreground: oklch(100% 0 0);
+  --secondary: oklch(96% 0 0);
+  --secondary-foreground: oklch(20% 0 0);
+  --accent: oklch(69% 0.18 50);
+  --accent-foreground: oklch(100% 0 0);
+  --destructive: oklch(63% 0.25 29);
+  --destructive-foreground: oklch(100% 0 0);
+  --ring: oklch(0% 0 0);
+  --radius: 0.5rem;
+  --sidebar-background: oklch(98% 0 0);
+  --sidebar-foreground: oklch(40% 0 0);
+  --sidebar-primary: oklch(69% 0.18 50);
+  --sidebar-primary-foreground: oklch(100% 0 0);
+  --sidebar-accent: oklch(95% 0 0);
+  --sidebar-accent-foreground: oklch(23% 0 0);
+  --sidebar-border: oklch(90% 0 0);
+  --sidebar-ring: oklch(69% 0.18 50);
+  --color-surface-content: oklch(0% 0 0);
+  --color-surface-100: oklch(100% 0 0);
+  --color-surface-200: oklch(96% 0 0);
+  --color-surface-300: oklch(96% 0 0);
+
+
+    /* Define shadow colors based on primary/accent */
+    --shadow-color-primary: oklch(from var(--primary) l c h / 0.4);
+    --shadow-color-accent: oklch(from var(--accent) l c h / 0.4);
+}
+
+.dark {
+  --background: oklch(0% 0 0);
+  --foreground: oklch(100% 0 0);
+  --muted: oklch(24% 0 0);
+  --muted-foreground: oklch(70% 0 0);
+  --popover: oklch(0% 0 0);
+  --popover-foreground: oklch(100% 0 0);
+  --card: oklch(0% 0 0 / 0.2);
+  --card-foreground: oklch(100% 0 0);
+  --border: oklch(32% 0 0);
+  --input: oklch(32% 0 0);
+  --primary: oklch(69% 0.18 50);
+  --primary-foreground: oklch(100% 0 0);
+  --secondary: oklch(24% 0 0);
+  --secondary-foreground: oklch(100% 0 0);
+  --accent: oklch(69% 0.18 50);
+  --accent-foreground: oklch(100% 0 0);
+  --destructive: oklch(58% 0.22 29);
+  --destructive-foreground: oklch(100% 0 0);
+  --ring: oklch(83% 0 0);
+  --sidebar-background: oklch(13% 0 0);
+  --sidebar-foreground: oklch(95% 0 0);
+  --sidebar-primary: oklch(69% 0.18 50);
+  --sidebar-primary-foreground: oklch(100% 0 0);
+  --sidebar-accent: oklch(20% 0 0);
+  --sidebar-accent-foreground: oklch(95% 0 0);
+  --sidebar-border: oklch(24% 0 0);
+  --sidebar-ring: oklch(69% 0.18 50);
+  --color-surface-content: oklch(0% 0 0);
+  --color-surface-100: oklch(100% 0 0);
+  --color-surface-200: oklch(96% 0 0);
+  --color-surface-300: oklch(96% 0 0);
+  /* --color-surface-content: hsl(var(--card-foreground));
+  --color-surface-100: hsl(var(--background));
+  --color-surface-200: hsl(var(--muted));
+  --color-surface-300: hsl(var(--secondary)); */
+
+  --shadow-color-primary: oklch(from var(--primary) l c h / 0.4); /* Might need different opacity/color in dark */
+  --shadow-color-accent: oklch(from var(--accent) l c h / 0.4); /* Might need different opacity/color in dark */
+  
+}
+
+@theme inline {
+  /* Fonts */
+  --font-sans:
+    'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-mono:
+    'Source Code Pro Variable', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
+
+
+  /* Colors */
+  --color-border: oklch(from var(--border) l c h);
+  --color-input: oklch(from var(--input) l c h);
+  --color-ring: oklch(from var(--ring) l c h);
+  --color-background: oklch(from var(--background) l c h);
+  --color-foreground: oklch(from var(--foreground) l c h);
+  --color-primary: oklch(from var(--primary) l c h);
+  --color-primary-foreground: oklch(from var(--primary-foreground) l c h);
+  --color-secondary: oklch(from var(--secondary) l c h);
+  --color-secondary-foreground: oklch(from var(--secondary-foreground) l c h);
+  --color-destructive: oklch(from var(--destructive) l c h);
+  --color-destructive-foreground: oklch(from var(--destructive-foreground) l c h);
+  --color-caution: var(--color-red-500);
+  --color-warning: var(--color-amber-500);
+  --color-info: var(--color-sky-500);
+  --color-muted: oklch(from var(--muted) l c h);
+  --color-muted-foreground: oklch(from var(--muted-foreground) l c h);
+  --color-accent: oklch(from var(--accent) l c h);
+  --color-accent-foreground: oklch(from var(--accent-foreground) l c h);
+  --color-popover: oklch(from var(--popover) l c h);
+  --color-popover-foreground: oklch(from var(--popover-foreground) l c h);
+  --color-card: oklch(from var(--card) l c h);
+  --color-card-foreground: oklch(from var(--card-foreground) l c h);
+  --color-sidebar: oklch(from var(--sidebar-background) l c h);
+  --color-sidebar-foreground: oklch(from var(--sidebar-foreground) l c h);
+  --color-sidebar-primary: oklch(from var(--sidebar-primary) l c h);
+  --color-sidebar-primary-foreground: oklch(from var(--sidebar-primary-foreground) l c h);
+  --color-sidebar-accent: oklch(from var(--sidebar-accent) l c h);
+  --color-sidebar-accent-foreground: oklch(from var(--sidebar-accent-foreground) l c h);
+  --color-sidebar-border: oklch(from var(--sidebar-border) l c h);
+  --color-sidebar-ring: oklch(from var(--sidebar-ring) l c h);
+
+  --color-surface-content: oklch(from var(--card-foreground) l c h / <alpha-value>);
+  --color-surface-100: oklch(from var(--background) l c h / <alpha-value>);
+  --color-surface-200: oklch(from var(--muted) l c h / <alpha-value>);
+  --color-surface-300: oklch(from var(--secondary) l c h / <alpha-value>);
+
+  /* Border */
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  /* Animations */
+  --animate-accordion-down: 0.2s ease-out accordion-down;
+  --animate-accordion-up: 0.2s ease-out accordion-up;
+  --animate-caret-blink: 1.25s ease-out infinite caret-blink;
+  --animate-tunnel-ring: 8.0s linear infinite tunnel-ring;
+  --animate-pulse-custom: 2.0s cubic-bezier(0.4, 0, 0.6, 1) infinite pulse-custom;
+
+
+
+
+  /* Keyframes */
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--bits-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--bits-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes caret-blink {
+    0%,
+    70%,
+    100% {
+      opacity: 1;
+    }
+    20%,
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes tunnel-ring {
+    0% {
+      transform: translate(-50%, -50%) scale(1) translateZ(0px);
+      opacity: 0.8;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(3) translateZ(400px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes pulse-custom {
+    0%, 100% { 
+      opacity: 0.6;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+}

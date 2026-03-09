@@ -1,0 +1,19 @@
+name: Search Utils Package Unit Tests
+on: [pull_request]
+
+jobs: 
+    test:
+        name: run-tests
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+            - name: Install Bun
+              uses: oven-sh/setup-bun@v2
+            - name: Install dependencies
+              run: bun install --omit=optional
+            
+            - name: Run tests
+              run: bun run ci:test:utils
+              

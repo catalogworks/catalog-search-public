@@ -1,0 +1,133 @@
+import type { TableConfig } from "../../types/config";
+
+const filterableAttributes = [
+  "isArtist",
+  "is_label",
+  "is_c2_artist",
+  "is_dev",
+  "created_at",
+  "updated_at",
+  "id",
+  "is_onboarded",
+] as const;
+
+export const usersTableConfig: TableConfig = {
+  tableName: "users",
+  indexName: "users",
+  primaryKey: "id",
+  databaseFields: [
+    "id",
+    "name",
+    "picture_uri",
+    "isArtist",
+    "is_label",
+    "is_c2_artist",
+    "is_dev",
+    "handle",
+    "background_uri",
+    "created_at",
+    "updated_at",
+    "is_onboarded",
+  ],
+  fieldsToIndex: [
+    "id",
+    "name",
+    "picture_uri",
+    "isArtist",
+    "is_label",
+    "is_c2_artist",
+    "is_dev",
+    "handle",
+    "background_uri",
+    "created_at",
+    "updated_at",
+    "is_onboarded",
+    "tracks",
+    "releases",
+    "tracks.title",
+    "releases.title",
+  ],
+  searchableAttributes: [
+    "name",
+    "handle",
+    "isArtist",
+    "is_label",
+    "is_c2_artist",
+    "is_onboarded",
+  ],
+  rankingRules: [
+    // prioritize exact matches
+    "words",
+    "typo",
+    "proximity",
+    "attribute",
+    "sort",
+
+    // custom rules boosting artists and labels
+    "isArtist:desc",
+    "is_label:desc",
+    "is_c2_artist:desc",
+    "is_onboarded:desc",
+
+    // exact matches
+    "exactness",
+  ],
+  filterableAttributes,
+  sortableAttributes: ["created_at", "updated_at"],
+  relationalFields: [
+    {
+      fieldName: "tracks",
+      foreignTable: "tracks",
+      foreignKey: "artist_id", // This is the field in tracks that references users.id
+      foreignPrimaryKey: "id",
+      fields: [
+        "title",
+        "slug",
+        "short_url",
+        "ipfs_hash_artwork",
+        "nft_id",
+        "duration",
+        "version",
+        "ipfs_hash_lossy_artwork",
+        "track_number",
+        "mime_type",
+        "private",
+        "contract_address",
+        "is_hidden_by_catalog",
+        "price",
+        "release_date",
+        "chain_id",
+      ],
+      isArray: true,
+    },
+    {
+      fieldName: "releases",
+      foreignTable: "releases",
+      foreignKey: "creator_id", // This is the field in releases that references users.id
+      foreignPrimaryKey: "id",
+      fields: [
+        "title",
+        "description",
+        "release_date",
+        "short_url",
+        "artwork_uri",
+        "is_hidden_by_catalog",
+        "is_hidden_by_artist",
+        "created_at",
+        "updated_at",
+        "tracks_updated_at",
+        "price",
+        "genre",
+        "label",
+        "payout_address",
+        "album_id",
+        "chain_id",
+        "publish_date",
+        "type",
+      ],
+      isArray: true,
+    },
+  ],
+};
+
+export const usersTableConfigFilterableAttributes = filterableAttributes;

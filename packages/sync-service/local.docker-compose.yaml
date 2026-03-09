@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  # Meilisearch
+  meilisearch:
+    image: getmeili/meilisearch:latest
+    container_name: meilisearch
+    environment:
+      - MEILI_MASTER_KEY=masterKey
+      - MEILI_NO_ANALYTICS=true
+      - MEILI_ENV=development
+    ports:
+      - "7700:7700"
+    volumes:
+      - meilisearch_data:/meili_data
+    healthcheck:
+      test: [ "CMD", "wget", "--no-verbose", "--spider", "http://meilisearch:7700/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Sync Service
+  sync-service:
+    build:
+      context: ../..
+      dockerfile: packages/sync-service/Dockerfile
+    container_name: sync-service
+    environment:
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - DB_NAME=postgres
+      - DB_USER=postgres
+      - DB_PASSWORD=postgrespassword
+      - DB_SCHEMA=public
+      - MEILISEARCH_HOST=http://meilisearch:7700
+      - MEILISEARCH_API_KEY=masterKey
+      - SYNC_MODE=cdc
+      - POLL_INTERVAL=5000
+      - LOG_LEVEL=debug
+      - NODE_ENV=development
+      - SENTRY_DSN=${SENTRY_DSN}
+    depends_on:
+      meilisearch:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  meilisearch_data:

@@ -1,0 +1,17 @@
+{
+  "name": "catalog-search",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev:sync": "doppler run -- bun run packages/sync-service/src/index.ts",
+    "dev:docker:local": "doppler run -- docker compose -f packages/sync-service/local.docker-compose.yaml up --build",
+    "ci:test:utils": "bun --filter './packages/search-utils' test",
+    "dev:dashboard": "bun --bun --filter './packages/dashboard' dev"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "1.9.4"
+  },
+  "workspaces": [
+    "packages/*"
+  ]
+}
